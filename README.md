@@ -46,38 +46,6 @@ Developed by **SHAWN CHOWDHURY**
 </table>
 
 ---
-
-## 🎨 Premium Dark UI
-
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ 🛡  SCIT-BOSS ADVANCED SECURITY CENTER         ● ADMINISTRATOR       │
-├────────────────┬─────────────────────────────────────────────────────┤
-│ NAVIGATION     │  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐                │
-│                │  │Status│ │Procs │ │Susp. │ │Threat│                │
-│ 🏠 Dashboard   │  │  OK  │ │ 214  │ │  3   │ │  0   │                │
-│ ⚡ Quick Scan  │  └──────┘ └──────┘ └──────┘ └──────┘                │
-│ 🔍 Full Scan   │  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░                │
-│ 📁 Custom      │  Ready — select a scan to begin.                     │
-│ ⚙ Process      │  ┌───────────────────────────────────────────────┐  │
-│ 📜 Script      │  │ DETECTIONS                                    │  │
-│ 🚀 Startup     │  │ Time   Type     Name    Score  Conf   Reason  │  │
-│ 📅 Tasks       │  │ ─────  ───────  ──────  ─────  ─────  ──────  │  │
-│ 🛡 Full Audit  │  └───────────────────────────────────────────────┘  │
-│ 📦 Quarantine  │  [Quarantine] [Stop] [Real-Time] [Export] [Cancel]  │
-│ 📄 Reports     │                                                     │
-│ ⚙ Settings     │                                                     │
-│ ℹ About        │                                                     │
-├────────────────┴─────────────────────────────────────────────────────┤
-│ Developed by SHAWN CHOWDHURY  •  softkeybazar  |  scitboss  |  crackybay │
-└──────────────────────────────────────────────────────────────────────┘
-```
-
-- Compact **960 × 620** window — fits 1366 × 768 laptops perfectly
-- Dark **GitHub-style** palette (`#0d1117` background, `#3fb950` accent)
-- Emoji-icon sidebar, color-accented stat cards, smooth hover states
-- Zero external UI libraries — pure `tkinter` / `ttk`
-
 ---
 
 ## 🚀 Getting Started
@@ -96,8 +64,8 @@ Developed by **SHAWN CHOWDHURY**
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR-USERNAME/scitboss-security-center.git
-cd scitboss-security-center
+git clone https://github.com/scitboss/scitboss_security_center.git
+cd scitboss_security_center
 
 # No pip install required — standard library only!
 python scitboss_security_center.py
@@ -107,89 +75,6 @@ Python **3.8+** required. All dependencies are part of the Python standard libra
 
 ---
 
-**`version.txt`** (optional — Windows file properties):
-
-```python
-VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(1,2,0,0), prodvers=(1,2,0,0)),
-  kids=[StringFileInfo([StringTable('040904B0',[
-    StringStruct('CompanyName','SHAWN CHOWDHURY'),
-    StringStruct('FileDescription','SCIT-BOSS Advanced Security Center'),
-    StringStruct('ProductName','SCIT-BOSS'),
-    StringStruct('FileVersion','1.2.0.0'),
-    StringStruct('ProductVersion','1.2.0.0')])]),
-    VarFileInfo([VarStruct('Translation',[1033,1200])])]
-)
-```
-
-The resulting `dist/Auto_Admin_Hunter.exe` will **auto-request administrator privileges** on every launch — no shortcuts, no manual `runas` needed.
-
----
-
-## 🗂️ Project Structure
-
-```
-scitboss-security-center/
-│
-├── scitboss_security_center.py   # ← entire app, single file
-├── app.ico                       # ← optional icon for PyInstaller
-├── version.txt                   # ← optional Windows metadata
-├── README.md                     # ← you are here
-└── LICENSE
-```
-
-Runtime data (created automatically, per-machine):
-
-```
-%PROGRAMDATA%\SCITBOSS\
-├── Quarantine\      ← moved threats (reversible)
-├── Logs\            ← HTML / TXT reports
-├── config.json      ← user settings
-└── quarantine.json  ← quarantine metadata
-```
-
----
-
-## 🕹️ Usage Walkthrough
-
-| Step | Action |
-|:--:|---|
-| **1** | Launch the app — UAC prompt → approve → green **ADMINISTRATOR** badge appears |
-| **2** | Click **⚡ Quick Scan** to inspect all running processes |
-| **3** | Review findings in the **Detections** table — score 80+ = High confidence |
-| **4** | Select a row → **Quarantine** → confirm dialog → file is moved to vault |
-| **5** | Toggle **Real-Time** to monitor new processes and Downloads/Temp files live |
-| **6** | Click **📄 Reports** to export a full HTML + TXT forensic report |
-
----
-
-## 🛡️ Safety Guarantees
-
-| Guarantee | Implementation |
-|---|---|
-| **No system file destruction** | `PROTECTED` path list blocks System32, SysWOW64, WinSxS, Defender |
-| **Reversible removals** | Every threat is *moved* to quarantine, never deleted |
-| **User confirmation** | Uncertain detections (score < 80) require manual approval |
-| **Forensic preservation** | SHA-256, original path, timestamp recorded for every action |
-| **No privilege escalation tricks** | Only standard `ShellExecuteW(..., "runas", ...)` UAC prompt |
-
----
-
-## ⚠️ Honest Limitations
-
-This tool **does not** and **cannot** do the following — and we will never pretend it does:
-
-| Not Supported | Reason |
-|---|---|
-| Detect in-memory keyboard hooks (`WH_KEYBOARD_LL`) | Requires ETW or kernel driver access — impossible with stdlib |
-| Read process memory for signature matching | Requires `ReadProcessMemory` + signature engine |
-| Bundled malware signature database | No external DB included — detection is **heuristic only** |
-| Native Windows 10 toast notifications | Requires `win10toast` / `plyer` — we use `msg.exe` fallback |
-| Disable Windows Defender / Firewall | Explicitly **never** performed |
-
-All detections in this application are based on **real, checkable indicators** — process path, digital signature status, hash, command-line patterns, persistence entries, and parent-child relationships — each weighted into a **confidence score**. A detection at ≥ 80 is "High confidence"; below that, the tool recommends manual review rather than declaring a verdict.
-
----
 
 ## 🧪 Tested On
 
@@ -207,9 +92,8 @@ All detections in this application are based on **real, checkable indicators** �
 Pull requests welcome. Please:
 
 1. Fork the repo and create a feature branch
-2. Keep the app **single-file** and **stdlib-only**
-3. Test on both Windows 10 and 11 before submitting
-4. Include a short description of what was changed and why
+2. Test on both Windows 10 and 11 before submitting
+3. Include a short description of what was changed and why
 
 ---
 
