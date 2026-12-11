@@ -54,7 +54,7 @@ Developed by **SHAWN CHOWDHURY**
 
 #### **Option 1 — Download the EXE (recommended)**
 
-1. Go to the [**Releases**](https://github.com/scitboss/scitboss-security-center/releases) page
+1. Go to the [**Releases**](https://github.com/scitboss/scitboss_security_center/releases) page
 2. Download the latest **`scitboss_security_center.exe`**
 3. Double-click to run — **no installation required** ✅
 
